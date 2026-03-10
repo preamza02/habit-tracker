@@ -29,6 +29,7 @@
 		daysToShow: number
 		debug: boolean
 		matchLineLength: boolean
+		openDailyNoteOnClick: boolean
 	}
 
 	interface HabitData {
@@ -77,6 +78,7 @@
 		color: string
 		showStreaks: boolean
 		gapStyle: string
+		openDailyNoteOnClick: boolean
 	}>
 
 	// Default settings - use global settings as defaults
@@ -89,6 +91,7 @@
 		daysToShow: globalSettings.daysToShow,
 		debug: globalSettings.debug,
 		matchLineLength: globalSettings.matchLineLength,
+		openDailyNoteOnClick: globalSettings.openDailyNoteOnClick,
 	})
 
 	// Initialize unified state
@@ -134,6 +137,10 @@
 				userSettings.debug !== undefined
 					? userSettings.debug
 					: state.settings.debug,
+			openDailyNoteOnClick:
+				userSettings.openDailyNoteOnClick !== undefined
+					? userSettings.openDailyNoteOnClick
+					: state.settings.openDailyNoteOnClick,
 		}
 
 		// Apply smart firstDisplayedDate logic
@@ -262,6 +269,7 @@
 	}
 
 	const openDailyNote = async function (date: string) {
+		if (!state.settings.openDailyNoteOnClick) return
 		const moment = (window as any).moment(date)
 		const allNotes = getAllDailyNotes()
 		const existingNote = getDailyNote(moment, allNotes)
